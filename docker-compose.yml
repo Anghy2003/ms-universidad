@@ -1,0 +1,14 @@
+services:
+  mongo2023:
+    image: mongo:7
+    container_name: mongo2023
+    restart: unless-stopped
+    ports:
+      - "2023:27017"
+    environment:
+      MONGO_INITDB_DATABASE: universidad_db
+    volumes:
+      - mongo_data_2023:/data/db
+
+volumes:
+  mongo_data_2023:
